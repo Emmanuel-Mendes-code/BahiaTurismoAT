@@ -1,0 +1,57 @@
+@page
+@model BahiaTurismo.Pages.CreateCidadeDestinoModel
+@{
+    ViewData["Title"] = "Cadastrar Destino - BahiaTurismo";
+}
+
+<h2>Cadastrar Cidade de Destino</h2>
+
+<form method="post" class="mt-3" style="max-width: 480px;">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="CidadeDestino.Nome" class="form-label">Nome da Cidade</label>
+        <input asp-for="CidadeDestino.Nome" class="form-control" placeholder="Ex: Salvador" />
+        <span asp-validation-for="CidadeDestino.Nome" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CidadeDestino.Pais.Nome" class="form-label">País</label>
+        <input asp-for="CidadeDestino.Pais.Nome" class="form-control" placeholder="Ex: Brasil" />
+        <span asp-validation-for="CidadeDestino.Pais.Nome" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CidadeDestino.Pais.Sigla" class="form-label">Sigla do País</label>
+        <input asp-for="CidadeDestino.Pais.Sigla" class="form-control" placeholder="Ex: BR" />
+        <span asp-validation-for="CidadeDestino.Pais.Sigla" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar Destino</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.MensagemSucesso))
+{
+    <div class="alert alert-success mt-4" style="max-width: 480px;">
+        @Model.MensagemSucesso
+    </div>
+}
+
+@if (CreateCidadeDestinoModel.CidadesCadastradas.Any())
+{
+    <div class="mt-4" style="max-width: 680px;">
+        <h4>Destinos Cadastrados</h4>
+        <ul class="list-group">
+            @foreach (var item in CreateCidadeDestinoModel.CidadesCadastradas)
+            {
+                <li class="list-group-item">
+                    #@item.Id - @item.Nome | @item.Pais.Nome (@item.Pais.Sigla)
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

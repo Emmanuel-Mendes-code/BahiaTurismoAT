@@ -1,0 +1,32 @@
+@page "{id:int}"
+@model BahiaTurismo.Pages.PacoteTuristicoDetailsModel
+@{
+    ViewData["Title"] = "Detalhes do Pacote Turístico - BahiaTurismo";
+}
+
+<h2>Detalhes do Pacote Turístico</h2>
+
+@if (Model.Pacote == null)
+{
+    <div class="alert alert-warning mt-3" style="max-width: 520px;">
+        Nenhum pacote turístico encontrado com o ID <strong>@Model.IdBuscado</strong>.
+    </div>
+}
+else
+{
+    <div class="card mt-3" style="max-width: 520px;">
+        <div class="card-body">
+            <h4 class="card-title">@Model.Pacote.Titulo</h4>
+            <p class="mb-1"><strong>ID:</strong> @Model.Pacote.Id</p>
+            <p class="mb-1"><strong>Data de Início:</strong> @Model.Pacote.DataInicio.ToString("dd/MM/yyyy")</p>
+            <p class="mb-1"><strong>Capacidade Máxima:</strong> @Model.Pacote.CapacidadeMaxima participantes</p>
+            <p class="mb-0"><strong>Preço da Diária:</strong> @Model.Pacote.Preco.ToString("C")</p>
+        </div>
+    </div>
+}
+
+<div class="mt-4 d-flex gap-2">
+    <a asp-page="/PacoteTuristicoDetails" asp-route-id="1" class="btn btn-outline-primary btn-sm">Pacote #1</a>
+    <a asp-page="/PacoteTuristicoDetails" asp-route-id="2" class="btn btn-outline-primary btn-sm">Pacote #2</a>
+    <a asp-page="/PacoteTuristicoDetails" asp-route-id="3" class="btn btn-outline-primary btn-sm">Pacote #3</a>
+</div>

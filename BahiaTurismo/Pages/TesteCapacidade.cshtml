@@ -1,0 +1,36 @@
+@page
+@model BahiaTurismo.Pages.TesteCapacidadeModel
+@{
+    ViewData["Title"] = "Alerta de Capacidade - BahiaTurismo";
+}
+
+<h2>Evento de Alerta para Limite de Capacidade</h2>
+<p>Simule reservas .</p>
+
+<div class="card mt-3" style="max-width: 520px;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.TituloPacote</h5>
+        <p class="mb-1"><strong>Capacidade Máxima:</strong> @Model.CapacidadeMaxima</p>
+        <p class="mb-3"><strong>Reservas Confirmadas:</strong> @Model.ReservasAtuais / @Model.CapacidadeMaxima</p>
+
+        <form method="post" class="d-flex gap-2">
+            <button type="submit" asp-page-handler="Reservar" class="btn btn-primary">Simular Nova Reserva</button>
+            <button type="submit" asp-page-handler="Resetar" class="btn btn-outline-secondary">Resetar</button>
+        </form>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.MensagemStatus))
+{
+    <div class="alert alert-success mt-3" style="max-width: 520px;">
+        @Model.MensagemStatus
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.AlertaCapacidade))
+{
+    <div class="alert alert-danger mt-3" style="max-width: 520px;">
+        <strong>Evento CapacityReached disparado (registrado no Console):</strong><br />
+        @Model.AlertaCapacidade
+    </div>
+}

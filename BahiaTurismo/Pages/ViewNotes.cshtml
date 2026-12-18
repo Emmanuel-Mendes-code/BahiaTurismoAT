@@ -1,0 +1,64 @@
+@page
+@model BahiaTurismo.Pages.ViewNotesModel
+@{
+    ViewData["Title"] = "Sistema de Notas - BahiaTurismo";
+}
+
+<h2>Sistema de Notas</h2>
+
+<form method="post" class="mt-3" style="max-width: 560px;">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label">Título da Anotação</label>
+        <input asp-for="Titulo" class="form-control" placeholder="Ex: Roteiro_Salvador" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Conteudo" class="form-label">Conteúdo</label>
+        <textarea asp-for="Conteudo" rows="4" class="form-control" placeholder="Digite sua anotação..."></textarea>
+        <span asp-validation-for="Conteudo" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar Anotação</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.MensagemSucesso))
+{
+    <div class="alert alert-success mt-4" style="max-width: 560px;">
+        @Model.MensagemSucesso
+    </div>
+}
+
+<div class="mt-4" style="max-width: 560px;">
+    <h4>Arquivos Disponíveis</h4>
+    @if (Model.Arquivos.Any())
+    {
+        <ul class="list-group">
+            @foreach (var arquivo in Model.Arquivos)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>@arquivo</span>
+                    <a asp-page="/ViewNotes" asp-route-arquivo="@arquivo" class="btn btn-sm btn-outline-primary">Visualizar</a>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="text-muted">Nenhuma anotação salva ainda.</p>
+    }
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ArquivoSelecionado))
+{
+    <div class="mt-4" style="max-width: 560px;">
+        <h4>Conteúdo de @Model.ArquivoSelecionado</h4>
+        <pre class="p-3 border rounded" style="white-space: pre-wrap;">@Model.ConteudoSelecionado</pre>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

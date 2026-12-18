@@ -1,0 +1,30 @@
+@page "{id:int}"
+@model BahiaTurismo.Pages.PacotesTuristicos.DeleteModel
+@{
+    ViewData["Title"] = "Excluir Pacote - BahiaTurismo";
+}
+
+<h2>Excluir Pacote Turístico</h2>
+
+@if (!string.IsNullOrEmpty(Model.ErroExclusao))
+{
+    <div class="alert alert-danger mt-3" style="max-width: 520px;">
+        @Model.ErroExclusao
+    </div>
+}
+
+<div class="card mt-3" style="max-width: 520px;">
+    <div class="card-body">
+        <p>Tem certeza que deseja excluir o pacote abaixo?</p>
+        <p class="mb-1"><strong>Título:</strong> @Model.PacoteTuristico.Titulo</p>
+        <p class="mb-1"><strong>Data de Início:</strong> @Model.PacoteTuristico.DataInicio.ToString("dd/MM/yyyy")</p>
+        <p class="mb-1"><strong>Diária:</strong> @Model.PacoteTuristico.Preco.ToString("C")</p>
+        <p class="mb-3"><strong>Reservas Vinculadas:</strong> @Model.PacoteTuristico.Reservas.Count</p>
+
+        <form method="post" class="d-flex gap-2">
+            <input type="hidden" asp-for="PacoteTuristico.Id" />
+            <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

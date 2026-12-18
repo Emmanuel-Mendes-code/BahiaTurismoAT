@@ -1,0 +1,63 @@
+@page
+@model BahiaTurismo.Pages.CreatePacoteTuristicoModel
+@{
+    ViewData["Title"] = "Cadastrar Pacote Turístico - BahiaTurismo";
+}
+
+<h2>Cadastrar Pacote Turístico</h2>
+
+<form method="post" class="mt-3" style="max-width: 480px;">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="PacoteTuristico.Titulo" class="form-label">Nome do Pacote</label>
+        <input asp-for="PacoteTuristico.Titulo" class="form-control" placeholder="Ex: Chapada Diamantina" />
+        <span asp-validation-for="PacoteTuristico.Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PacoteTuristico.DataInicio" class="form-label">Data de Início</label>
+        <input asp-for="PacoteTuristico.DataInicio" type="date" class="form-control" />
+        <span asp-validation-for="PacoteTuristico.DataInicio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PacoteTuristico.CapacidadeMaxima" class="form-label">Capacidade Máxima</label>
+        <input asp-for="PacoteTuristico.CapacidadeMaxima" type="number" class="form-control" placeholder="Ex: 20" />
+        <span asp-validation-for="PacoteTuristico.CapacidadeMaxima" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PacoteTuristico.Preco" class="form-label">Preço da Diária (R$)</label>
+        <input asp-for="PacoteTuristico.Preco" type="number" step="0.01" class="form-control" placeholder="Ex: 450.00" />
+        <span asp-validation-for="PacoteTuristico.Preco" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar Pacote</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.MensagemSucesso))
+{
+    <div class="alert alert-success mt-4" style="max-width: 480px;">
+        @Model.MensagemSucesso
+    </div>
+}
+
+@if (CreatePacoteTuristicoModel.PacotesCadastrados.Any())
+{
+    <div class="mt-4" style="max-width: 680px;">
+        <h4>Pacotes Cadastrados</h4>
+        <ul class="list-group">
+            @foreach (var item in CreatePacoteTuristicoModel.PacotesCadastrados)
+            {
+                <li class="list-group-item">
+                    #@item.Id - @item.Titulo | Início: @item.DataInicio.ToString("dd/MM/yyyy") | Capacidade: @item.CapacidadeMaxima | Diária: @item.Preco.ToString("C")
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

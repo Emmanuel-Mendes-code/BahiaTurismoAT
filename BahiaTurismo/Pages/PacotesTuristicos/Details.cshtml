@@ -1,0 +1,37 @@
+@page "{id:int}"
+@model BahiaTurismo.Pages.PacotesTuristicos.DetailsModel
+@{
+    ViewData["Title"] = "Detalhes do Pacote - BahiaTurismo";
+}
+
+<h2>Detalhes do Pacote Turístico</h2>
+
+<div class="card mt-3" style="max-width: 560px;">
+    <div class="card-body">
+        <h4 class="card-title">@Model.PacoteTuristico.Titulo</h4>
+        <p class="mb-1"><strong>Data de Início:</strong> @Model.PacoteTuristico.DataInicio.ToString("dd/MM/yyyy")</p>
+        <p class="mb-1"><strong>Preço da Diária:</strong> @Model.PacoteTuristico.Preco.ToString("C")</p>
+        <p class="mb-1"><strong>Capacidade Máxima:</strong> @Model.PacoteTuristico.CapacidadeMaxima participantes</p>
+        <p class="mb-3"><strong>Reservas Realizadas:</strong> @Model.PacoteTuristico.Reservas.Count</p>
+
+        <h6>Destinos Incluídos</h6>
+        @if (Model.PacoteTuristico.Destinos.Any())
+        {
+            <ul class="mb-3">
+                @foreach (var destino in Model.PacoteTuristico.Destinos)
+                {
+                    <li>@destino.Nome - @destino.Pais.Nome (@destino.Pais.Sigla)</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted">Nenhum destino vinculado.</p>
+        }
+
+        <div class="d-flex gap-2">
+            <a asp-page="Edit" asp-route-id="@Model.PacoteTuristico.Id" class="btn btn-warning">Editar</a>
+            <a asp-page="Index" class="btn btn-outline-secondary">Voltar</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+@page
+@model BahiaTurismo.Pages.CalculoReservaModel
+@{
+    ViewData["Title"] = "Cálculo Total da Reserva - BahiaTurismo";
+}
+
+<h2>Cálculo do Valor Total da Reserva</h2>
+<p>Informe a quantidade de diárias do pacote e o valor da diária para calcular o total da reserva.</p>
+
+<form method="post" class="mt-3" style="max-width: 420px;">
+    <div class="mb-3">
+        <label asp-for="NumeroDiarias" class="form-label">Tamanho do Pacote (Diárias)</label>
+        <input asp-for="NumeroDiarias" type="number" class="form-control" placeholder="Ex: 5" />
+        <span asp-validation-for="NumeroDiarias" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ValorDiaria" class="form-label">Valor da Diária (R$)</label>
+        <input asp-for="ValorDiaria" type="number" step="0.01" class="form-control" placeholder="Ex: 452.99" />
+        <span asp-validation-for="ValorDiaria" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Calcular Total</button>
+</form>
+
+@if (Model.ValorTotal.HasValue && Model.NumeroDiarias.HasValue && Model.ValorDiaria.HasValue)
+{
+    <div class="alert alert-success mt-4" style="max-width: 420px;">
+        <h5 class="alert-heading">Resultado da Reserva</h5>
+        <p class="mb-1"><strong>Diárias:</strong> @Model.NumeroDiarias.Value</p>
+        <p class="mb-1"><strong>Valor da Diária:</strong> @Model.ValorDiaria.Value.ToString("C")</p>
+        <p class="mb-0"><strong>Valor Total:</strong> @Model.ValorTotal.Value.ToString("C")</p>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
